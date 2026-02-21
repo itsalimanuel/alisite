@@ -1,103 +1,223 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { Typewriter } from "react-simple-typewriter";
+import BranchCorners from "./CornerCanvas";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const openSource = [
+    {
+      link: "https://github.com/withton",
+      name: "withTon",
+      description:
+        "Connection between wallets and applications in the TON ecosystem.",
+      icon: "https://avatars.githubusercontent.com/u/180841331?s=200&v=4",
+    },
+    {
+      link: "https://github.com/itsalimanuel/ton-ui-vue",
+      name: "ton-ui-vue",
+      description: "Ton Connect for Vue JS",
+      icon: "https://avatars.githubusercontent.com/u/200476099?s=64&v=4",
+    },
+    {
+      link: "https://github.com/itsalimanuel/next-devtools",
+      name: "next-devtools",
+      description:
+        "A modern, reusable, and customizable developer tools component for React applications.",
+      icon: "https://avatars.githubusercontent.com/u/137689783?s=64&v=4",
+    },
+    {
+      link: "https://github.com/itsalimanuel/vitoast",
+      name: "Vitoast",
+      description:
+        "Vitoast is a simple and customizable toast package for Vue.js",
+      icon: "https://avatars.githubusercontent.com/u/192738509?s=64&v=4",
+    },
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const projects = [
+    {
+      link: "https://signals-genai.com/",
+      name: "SignalsGenAI",
+      description:
+        "Signals-GenAI combines intuitive design, powerful analytics, and low fees to help you trade faster.",
+      icon: "https://signals-genai.com/logo/logo-green.svg",
+    },
+    {
+      link: "https://listra.io",
+      name: "Listra",
+      description:
+        "Listra is a modern, reusable, and customizable developer tools component for React applications.",
+      icon: "https://avatars.githubusercontent.com/u/137689783?s=64&v=4",
+    },
+  ];
+
+  const work = [
+    {
+      link: "https://tars.pro",
+      name: "Tars",
+      description: "AI-native ecosystem building agents, tools, and infrastructure.",
+      icon: "https://tars.pro/favicon.ico",
+    },
+    {
+      link: "https://tars.pro/sona",
+      name: "Sona",
+      description: "First AI assistant for Solana Mobile, harmonizing AI app usage at scale.",
+      icon: "https://tars.pro/favicon.ico",
+    },
+    {
+      link: "https://epicchain.io",
+      name: "EpicChain",
+      description: "EpicChain official website.",
+      icon: "https://epicchain.io/favicon.ico",
+    },
+    {
+      link: "https://www.cointerminal.com/",
+      name: "CoinTerminal",
+      description:
+        "Crypto launchpad and IDO platform with open access, no token staking.",
+      icon: "https://www.cointerminal.com/favicon.ico",
+    },
+    {
+      link: "https://www.ako.xyz/",
+      name: "AKO",
+      description: "AKO official website.",
+      icon: "https://www.ako.xyz/favicon.ico",
+    },
+    {
+      link: "https://tars.pro/ai-market",
+      name: "AI Agent Market",
+      description: "Tars AI Agent Market for discovering and creating AI agents.",
+      icon: "https://tars.pro/favicon.ico",
+    },
+    {
+      link: "https://hemayaschools.ae/",
+      name: "Hemaya Schools",
+      description:
+        "Educational schools in Dubai focused on safe, innovative learning environments.",
+      icon: "https://hemayaschools.ae/favicon.ico",
+    },
+    {
+      link: "https://www.carbonmobile.com/carbon1",
+      name: "Carbon 1",
+      description: "Carbon 1 smartphone by Carbon Mobile.",
+      icon: "https://www.carbonmobile.com/favicon.ico",
+    },
+  ];
+
+  return (
+    <div className="font-sans min-h-screen relative">
+      <BranchCorners />
+
+      <div className="max-w-lg z-50 relative sm:px-0 px-4 mx-auto pt-28">
+        <div className="flex items-center gap-1 text-xl">
+          <Typewriter
+            words={[
+              "Hello, it's",
+              "Привет, это",
+              "Hola, soy",
+              "مرحباً، أنا", // Arabic
+            ]}
+            loop={true}
+            cursor
+            cursorStyle="|"
+            typeSpeed={90}
+            deleteSpeed={50}
+            delaySpeed={1500}
+          />
+          <span className="font-ms-madi text-2xl font-bold">Ali | Али</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="mt-4">
+          <p className="text-base">
+            Open-source enthusiast. Web Developer with frontend experiences.
+            Experimenting with magical details in Frontend. 
+          </p>
+        </div>
+        <hr className="my-5 border-gray-600" />
+        <div className="mt-4 flex flex-col gap-3">
+          <h3>Open-source</h3>
+          <div className="grid sm:grid-cols-2 grid-cols-1 mt-3 gap-3">
+            {openSource.map((project, index) => (
+              <Link
+                target="_blank"
+                href={project.link}
+                key={index}
+                className="flex items-start group gap-3"
+              >
+                <img
+                  src={project.icon}
+                  alt={project.name}
+                  width={32}
+                  height={32}
+                  className="rounded-full"
+                />
+                <div className="flex text-sm flex-col gap-1">
+                  <span className="font-bold">{project.name}</span>
+                  <p className="text-xs text-gray-300 group-hover:text-white">
+                    {project.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <hr className="my-5 border-gray-600" />
+        <div className="mt-4 flex flex-col gap-3">
+          <h3>Building</h3>
+          <div className="grid sm:grid-cols-2 grid-cols-1 mt-3 gap-3">
+            {projects.map((project, index) => (
+              <Link
+                target="_blank"
+                href={project.link}
+                key={index}
+                className="flex items-start group gap-3"
+              >
+                <img
+                  src={project.icon}
+                  alt={project.name}
+                  width={32}
+                  height={32}
+                  className="rounded-full"
+                />
+                <div className="flex text-sm flex-col gap-1">
+                  <span className="font-bold">{project.name}</span>
+                  <p className="text-xs text-gray-300 group-hover:text-white">
+                    {project.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <hr className="my-5 border-gray-600" />
+        <div className="mt-4 flex flex-col gap-3">
+          <h3>Work</h3>
+          <div className="grid sm:grid-cols-2 grid-cols-1 mt-3 gap-3">
+            {work.map((item, index) => (
+              <Link
+                target="_blank"
+                href={item.link}
+                key={index}
+                className="flex items-start group gap-3"
+              >
+                <img
+                  src={item.icon}
+                  alt={item.name}
+                  width={32}
+                  height={32}
+                  className="rounded-full"
+                />
+                <div className="flex text-sm flex-col gap-1">
+                  <span className="font-bold">{item.name}</span>
+                  <p className="text-xs text-gray-300 group-hover:text-white">
+                    {item.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
